@@ -1,0 +1,116 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+
+        #container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            position: relative;
+        }
+
+        h1 { color: #333; margin-bottom: 10px; }
+        p { color: #666; font-size: 0.9rem; }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: #e91e63; color: white; font-weight: bold; }
+
+        #noBtn {
+            background-color: #f1f1f1;
+            color: #333;
+            position: relative; /* Essential for movement */
+        }
+
+        .hidden { display: none; }
+        
+        img { max-width: 250px; border-radius: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="question-section">
+            <h1 id="mainTitle">Sea, will you be my Valentine? 💖</h1>
+            <p>Choose wisely. (The "No" button is... shy.)</p>
+            <div class="buttons">
+                <button id="yesBtn">YES</button>
+                <button id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div id="success-section" class="hidden">
+            <h1>💖 YAY!!! 💖</h1>
+            <p>Best decision ever 🥰</p>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHY5Mnp3eHpxeHpxeHpxeHpxeHpxeHpxeHpxeHpxeHpxeHpxeHpxZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/iCVz2SSGuBitW/giphy.gif" alt="Cute Hug">
+            <p><strong>I love you ❤️</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionSection = document.getElementById('question-section');
+        const successSection = document.getElementById('success-section');
+
+        const phrases = [
+            "Please no 🥺",
+            "This could be a mistake!",
+            "Think again 😬",
+            "Are you sure?",
+            "Really? :(",
+            "Don't do this!",
+            "You're breaking my heart!"
+        ];
+
+        // Make the "No" button move and change text
+        noBtn.addEventListener('mouseover', () => {
+            // Change Text
+            const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            noBtn.innerText = randomPhrase;
+
+            // Move Position
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth) - (window.innerWidth / 2) + 100;
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight) - (window.innerHeight / 2) + 100;
+            
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Success transition
+        yesBtn.addEventListener('click', () => {
+            questionSection.classList.add('hidden');
+            successSection.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
